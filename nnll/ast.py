@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0 AND LicenseRef‑Commons‑Clause‑License‑Condition‑1.0
+
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Sequence
@@ -31,10 +33,10 @@ class OpTree:
         self.sink = sink
         self.memo: dict[Any, Op] = {}
         self.root = self.dfs(self.sink)
-    
+
     def __str__(self):
         return str(self.root)
-    
+
     def __repr__(self):
         return f"Tree({self.root})"
 

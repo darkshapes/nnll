@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0 AND LicenseRef‑Commons‑Clause‑License‑Condition‑1.0
+
 import torch.fx as fx
 import networkx as nx
 
@@ -20,7 +22,7 @@ def fx_to_nx(
     if ignore_params and graph_signature is not None:
         fmt = lambda x: [n.replace(".", "_") for n in x]
         skip |= set(fmt(graph_signature.parameters)) | set(fmt(graph_signature.buffers))  # p_*, b_*
-    
+
     nxg = nx.DiGraph()
 
     for n in fxg.nodes:

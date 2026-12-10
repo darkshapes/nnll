@@ -40,7 +40,11 @@ classifiers = [
     "Topic :: Multimedia :: Video :: Display",
     "Topic :: Multimedia :: Video :: Non-Linear Editor",
 ]
-dependencies = []
+dependencies = [
+    "matplotlib>=3.11.2",
+    "networkx>=3.6.1",
+    "torch>=2.15.0",
+]
 
 [dependency-groups]
 dev = ["pytest>=9.0.1", "ruff>=0.12.9"]

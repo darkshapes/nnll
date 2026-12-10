@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0 AND LicenseRef‑Commons‑Clause‑License‑Condition‑1.0
+
 import torch
 import torch._dynamo  # breaks without this import (see https://github.com/pytorch/pytorch/issues/158120)
 from torch import nn
