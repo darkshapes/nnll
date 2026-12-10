@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0 AND LicenseRef‑Commons‑Clause‑License‑Condition‑1.0
 # -*- coding: utf‑8 -*-
 #
-# Tests for nnll.dissect.Dissector
+# Tests for nnll.Dissector
 #
 # Run with:
 #   pytest -vv tests/test_dissect.py
@@ -23,6 +23,7 @@ from nnll.dissect import Dissector
 # Helper models                                                               #
 # --------------------------------------------------------------------------- #
 
+
 class ResidualBlock(nn.Module):
     """
     A minimal ResNet‑style residual block identical to the one shown
@@ -38,11 +39,7 @@ class ResidualBlock(nn.Module):
         self.bn2 = nn.BatchNorm2d(out_channels)
 
         # identity mapping when channel sizes differ
-        self.skip = (
-            nn.Conv2d(in_channels, out_channels, 1)
-            if in_channels != out_channels
-            else nn.Identity()
-        )
+        self.skip = nn.Conv2d(in_channels, out_channels, 1) if in_channels != out_channels else nn.Identity()
 
     def forward(self, x):
         identity = self.skip(x)
@@ -117,10 +114,10 @@ class TestDissector(unittest.TestCase):
 
         # Expect a relu → add → conv2d chain at the top of the indentation
         pattern = (
-            r"output\n"            # root
-            r"\s+relu\n"           # first child
-            r"\s+add\n"            # skip connection merge
-            r"[\s\S]*?conv2d"      # at least one conv2d somewhere beneath add
+            r"output\n"  # root
+            r"\s+relu\n"  # first child
+            r"\s+add\n"  # skip connection merge
+            r"[\s\S]*?conv2d"  # at least one conv2d somewhere beneath add
         )
         self.assertRegex(t, re.compile(pattern, re.MULTILINE))
 

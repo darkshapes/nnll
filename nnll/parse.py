@@ -4,8 +4,9 @@ from torch import nn
 from torch.export import export
 import networkx as nx
 
-from nnll.dissect.ast import OpTree, Op
-from nnll.dissect.graph import fx_to_nx
+from nnll.ast import OpTree, Op
+from nnll.graph import fx_to_nx
+
 
 def parse(model: nn.Module) -> tuple[nx.DiGraph, Op]:
     model.eval()
@@ -14,7 +15,7 @@ def parse(model: nn.Module) -> tuple[nx.DiGraph, Op]:
         f = next(model.parameters())
     except StopIteration as e:
         raise ValueError("Model has no parameters")
-    
+
     if f.device.type != "meta":
         raise ValueError(
             "Model must be instantiated on meta device. "
@@ -30,21 +31,22 @@ def parse(model: nn.Module) -> tuple[nx.DiGraph, Op]:
 
     return exp
 
+
 class Dissector:
     def __init__(self, model: nn.Module):
         self.model = model
-    
+
     def __call__(self, *args, **kwargs):
         self._generate_graph()
         self._generate_tree()
 
         return self.graph, self.tree
-    
+
     def _generate_graph(self):
         self.exp = parse(self.model)
         self.graph = fx_to_nx(self.exp.graph, graph_signature=self.exp.graph_signature)
         return self.graph
-    
+
     def _generate_tree(self):
         if not hasattr(self, "graph"):
             raise ValueError("Cannot generate tree before graph is generated.")

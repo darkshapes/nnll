@@ -1,7 +1,8 @@
 import torch
 from torch import nn
 
-from nnll.dissect import Dissector
+from nnll import Dissector
+
 
 class ResidualBlock(nn.Module):
     def __init__(self, in_channels, out_channels):
